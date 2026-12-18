@@ -44,8 +44,8 @@ pipeline {
                         )
                     ]) {
                     sh '''
-                        echo '${NEXUS_USER}'
-                        echo '${NEXUS_PASSWORD}'
+                        echo "${NEXUS_USER}"
+                        echo "${NEXUS_PASSWORD}"
                     '''
                 }
             }
