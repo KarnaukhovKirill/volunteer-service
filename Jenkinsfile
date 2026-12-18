@@ -15,7 +15,7 @@ pipeline {
         }
         stage("test") {
             steps {
-                sh
+                sh './gradlew test'
             }
         }
         stage("deploy") {
