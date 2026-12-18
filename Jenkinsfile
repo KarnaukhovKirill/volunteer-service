@@ -8,7 +8,7 @@ pipeline {
     environment {
 //        NEW_VERSION = '1.3.0'
         IMAGE_NAME = 'volunteer-service'
-        REGISTRY = '127.0.0.1:8083'
+        REGISTRY = ''
     }
 
     stages {
@@ -34,7 +34,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$NEW_VERSION" .'
+//                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
             }
         }
 
