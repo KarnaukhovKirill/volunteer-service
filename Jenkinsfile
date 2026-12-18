@@ -34,7 +34,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
+                sh 'docker build -t "$IMAGE_NAME:$VERSION" .'
             }
         }
 
@@ -49,7 +49,7 @@ pipeline {
                     ]) {
                     sh '''
                         echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USER} --password-stdin
-                        docker push "$REGISTRY/$IMAGE_NAME:$VERSION"
+                        docker push "$IMAGE_NAME:$VERSION"
                     '''
                 }
             }
