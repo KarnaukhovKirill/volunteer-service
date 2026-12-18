@@ -35,6 +35,7 @@ pipeline {
         stage('Docker Build') {
             steps {
 //                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
+                echo 'build docker image'
             }
         }
 
