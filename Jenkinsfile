@@ -29,7 +29,7 @@ pipeline {
                 echo "${SERVER_CREDENTIALS}"
                 echo 'deploying'
                 withCredentials([
-                        usernamePassword(credentials: 'nexus', usernameVariable: USER, passwordVariable: PWD)
+                        usernamePassword(credentials: 'nexus', usernameVariable: 'USER', passwordVariable: 'PWD')
                     ]) {
                     sh "some script ${USER} ${PWD}"
                 }
