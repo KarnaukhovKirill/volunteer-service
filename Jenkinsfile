@@ -1,8 +1,12 @@
 pipeline {
     agent any
 
+    parameters {
+        string(name: 'VERSION', defaultValue: '1.0.0')
+    }
+
     environment {
-        NEW_VERSION = '1.3.0'
+//        NEW_VERSION = '1.3.0'
         IMAGE_NAME = 'volunteer-service'
         REGISTRY = '127.0.0.1:8083'
     }
@@ -17,7 +21,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo "Building new version ${NEW_VERSION}"
+                echo "Building new version ${VERSION}"
                 sh './gradlew assemble'
             }
         }
