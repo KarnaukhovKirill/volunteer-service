@@ -34,8 +34,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-//                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
-                echo 'build docker image'
+                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
             }
         }
 
@@ -43,14 +42,14 @@ pipeline {
             steps {
                 withCredentials([
                         usernamePassword(
-                            credentialsId: 'nexus',
-                            usernameVariable: 'NEXUS_USER',
-                            passwordVariable: 'NEXUS_PASSWORD'
+                            credentialsId: 'docker',
+                            usernameVariable: 'DOCKER_USER',
+                            passwordVariable: 'DOCKER_PASSWORD'
                         )
                     ]) {
                     sh '''
-                        echo "${NEXUS_USER}"
-                        echo "${NEXUS_PASSWORD}"
+                        echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USER} --password-stdin
+                        docker push "$REGISTRY/$IMAGE_NAME:$VERSION"
                     '''
                 }
             }
