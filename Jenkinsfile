@@ -3,37 +3,66 @@ pipeline {
 
     environment {
         NEW_VERSION = '1.3.0'
-        SERVER_CREDENTIALS = credentials('nexus')
+        IMAGE_NAME = 'volunteer-service'
+        REGISTRY = '127.0.0.1:8083'
     }
 
     stages {
-        stage("check environment") {
+        stage('Check environment') {
             steps {
                 sh 'java --version'
                 sh 'docker --version'
             }
         }
-        stage("build") {
+
+        stage('Build') {
             steps {
-                echo "building new version ${NEW_VERSION}"
+                echo "Building new version ${NEW_VERSION}"
                 sh './gradlew assemble'
             }
         }
-        stage("test") {
+
+        stage('Test') {
             steps {
                 sh './gradlew test'
             }
         }
-        stage("deploy") {
+
+        stage('Docker Build') {
             steps {
-                echo "${SERVER_CREDENTIALS}"
-                echo 'deploying'
+                sh 'docker build -t "$REGISTRY/$IMAGE_NAME:$NEW_VERSION" .'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
                 withCredentials([
-                        usernamePassword(credentials: 'nexus', usernameVariable: 'USER', passwordVariable: 'PWD')
+                        usernamePassword(
+                            credentialsId: 'nexus',
+                            usernameVariable: 'NEXUS_USER',
+                            passwordVariable: 'NEXUS_PASSWORD'
+                        )
                     ]) {
-                    sh "some script ${USER} ${PWD}"
+                    sh '''
+                        echo '${NEXUS_USER}'
+                        echo '${NEXUS_PASSWORD}'
+                    '''
                 }
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished'
+        }
+
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed'
         }
     }
 }
