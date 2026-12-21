@@ -1,6 +1,11 @@
 @Library('jenkins-shared-library@main') _
 
 pipeline {
+    environment {
+        APP_VERSION = '1.0.0'
+        IMAGE_NAME = 'buzzerbitter/volunteer-service'
+    }
+
     agent any
 
     stages {
@@ -13,6 +18,12 @@ pipeline {
         stage('Test') {
             steps {
                 runTests()
+            }
+        }
+
+        stage('Test') {
+            steps {
+                buildDockerImage()
             }
         }
     }

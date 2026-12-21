@@ -5,12 +5,36 @@ plugins {
     id("java")
     id("org.springframework.boot") version("3.5.10")
     id("io.spring.dependency-management") version("1.1.7")
+    id("maven-publish")
 }
 
 group = "ru.kirill"
-version = "1.0-SNAPSHOT"
+version = providers.gradleProperty("appVersion")
+    .getOrElse("1.0.0-SNAPSHOT")
+
+publishing {
+    publications {
+        create<MavenPublication>("bootJar") {
+            artifact(tasks.named("bootJar"))
+            artifactId = "personal-app"
+        }
+    }
+
+    repositories {
+        maven {
+            name = "nexus"
+            url = uri("http://153.51.181.94:8081/repository/maven-snapshots/")
+            isAllowInsecureProtocol = true
+            credentials {
+                username = "kirill"
+                password = "12345678"
+            }
+        }
+    }
+}
 
 repositories {
+
     mavenCentral()
 }
 
