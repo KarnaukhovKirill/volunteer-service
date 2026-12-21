@@ -21,7 +21,7 @@ pipeline {
             }
         }
 
-        stage('Test') {
+        stage('Build image') {
             steps {
                 buildDockerImage()
             }
