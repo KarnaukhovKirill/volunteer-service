@@ -29,13 +29,12 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sshagent(credentials: ['deploy-server-ssh']) {
+                sshagent(credentials: ['deploy']) {
                     sh '''
                 ssh -o BatchMode=yes \
                     -o StrictHostKeyChecking=yes \
-                    -o ConnectTimeout=10 \
                     deploy@10.130.0.17 \
-                    'hostname && whoami'
+                    'hostname && whoami && docker ps && docker compose version'
             '''
                 }
             }
