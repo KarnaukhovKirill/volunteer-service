@@ -37,7 +37,7 @@ pipeline {
                     sh '''
                 scp -o BatchMode=yes \
                     -o StrictHostKeyChecking=yes \
-                    docker-compose.yml \
+                    postgres-docker-compose.yml \
                     deploy@10.130.0.17:/opt/volunteer-service/compose.yaml
 
                 ssh -o BatchMode=yes \
