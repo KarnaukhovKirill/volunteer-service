@@ -26,6 +26,20 @@ pipeline {
                 buildDockerImage()
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sshagent(credentials: ['deploy-server-ssh']) {
+                    sh '''
+                ssh -o BatchMode=yes \
+                    -o StrictHostKeyChecking=yes \
+                    -o ConnectTimeout=10 \
+                    deploy@PRIVATE_IP_VM2 \
+                    'hostname && whoami'
+            '''
+                }
+            }
+        }
     }
 
     post {
