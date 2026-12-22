@@ -2,7 +2,7 @@
 
 pipeline {
     environment {
-        APP_VERSION = '1.0.0'
+        APP_VERSION = '1.0'
         IMAGE_NAME = 'buzzerbitter/volunteer-service'
     }
 
