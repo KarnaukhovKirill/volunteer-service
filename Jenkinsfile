@@ -28,13 +28,26 @@ pipeline {
         }
 
         stage('Deploy') {
+            when {
+                branch 'main'
+            }
+
             steps {
                 sshagent(credentials: ['deploy-server-ssh']) {
                     sh '''
+                scp -o BatchMode=yes \
+                    -o StrictHostKeyChecking=yes \
+                    docker-compose.yml \
+                    deploy@10.130.0.17:/opt/volunteer-service/compose.yaml
+
                 ssh -o BatchMode=yes \
                     -o StrictHostKeyChecking=yes \
                     deploy@10.130.0.17 \
-                    'hostname && whoami && docker ps && docker compose version'
+                    "cd /opt/volunteer-service &&
+                     export APP_VERSION='$APP_VERSION' &&
+                     docker compose pull volunteer-service &&
+                     docker compose up -d &&
+                     docker compose ps"
             '''
                 }
             }

@@ -1,11 +1,9 @@
 services:
   postgres:
     image: postgres:16.1
-    ports:
-      - "127.0.0.1:5433:5432"
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: 'admin'
+      POSTGRES_PASSWORD: 'password'
       POSTGRES_DB: volunteer
     restart: unless-stopped
     volumes:
@@ -14,10 +12,10 @@ services:
   pgadmin:
     image: dpage/pgadmin4
     ports:
-      - "127.0.0.1:5050:80"
+      - "5050:80"
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: password
+      PGADMIN_DEFAULT_EMAIL: 'admin@example.com'
+      PGADMIN_DEFAULT_PASSWORD: 'password'
     depends_on:
       - postgres
     restart: unless-stopped
@@ -25,9 +23,13 @@ services:
       - pgadmin-data:/var/lib/pgadmin
 
   volunteer-service:
-    image: volunteer-service:1.0
+    image: buzzerbitter/volunteer-service:${APP_VERSION}
     ports:
-      - "127.0.0.1:8080:9090"
+      - "9090:9090"
+    environment:
+      DB_USERNAME: 'admin'
+      DB_PASSWORD: 'password'
+      DB_URL: jdbc:postgresql://postgres:5432/volunteer
     depends_on:
       - postgres
     restart: always
