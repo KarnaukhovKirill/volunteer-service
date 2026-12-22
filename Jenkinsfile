@@ -34,21 +34,37 @@ pipeline {
 
             steps {
                 sshagent(credentials: ['deploy-server-ssh']) {
-                    sh '''
-                scp -o BatchMode=yes \
-                    -o StrictHostKeyChecking=yes \
-                    postgres-docker-compose.yaml \
-                    deploy@10.130.0.17:/opt/volunteer-service/compose.yaml
+                    withCredentials([
+                            usernamePassword(
+                                credentialsId: 'dockerhub',
+                                usernameVariable: 'DOCKER_USER',
+                                passwordVariable: 'DOCKER_PASSWORD'
+                            )
+                        ]) {
+                        sh '''
+                    set +x
 
-                ssh -o BatchMode=yes \
-                    -o StrictHostKeyChecking=yes \
-                    deploy@10.130.0.17 \
-                    "cd /opt/volunteer-service &&
-                     export APP_VERSION='$APP_VERSION' &&
-                     docker compose pull volunteer-service &&
-                     docker compose up -d &&
-                     docker compose ps"
-            '''
+                    scp -o BatchMode=yes \
+                        -o StrictHostKeyChecking=yes \
+                        postgres-docker-compose.yaml \
+                        deploy@10.130.0.17:/opt/volunteer-service/compose.yaml
+
+                    printf '%s\\n' "$DOCKER_PASSWORD" |
+                    ssh -o BatchMode=yes \
+                        -o StrictHostKeyChecking=yes \
+                        deploy@10.130.0.17 \
+                        "docker login -u '$DOCKER_USER' --password-stdin"
+
+                    ssh -o BatchMode=yes \
+                        -o StrictHostKeyChecking=yes \
+                        deploy@10.130.0.17 \
+                        "cd /opt/volunteer-service &&
+                         export APP_VERSION='$APP_VERSION' &&
+                         docker compose pull volunteer-service &&
+                         docker compose up -d &&
+                         docker compose ps"
+                '''
+                    }
                 }
             }
         }
