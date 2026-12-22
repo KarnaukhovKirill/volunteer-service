@@ -34,7 +34,7 @@ pipeline {
                 ssh -o BatchMode=yes \
                     -o StrictHostKeyChecking=yes \
                     -o ConnectTimeout=10 \
-                    deploy@PRIVATE_IP_VM2 \
+                    deploy@10.130.0.17 \
                     'hostname && whoami'
             '''
                 }
