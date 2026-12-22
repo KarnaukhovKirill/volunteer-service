@@ -29,7 +29,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sshagent(credentials: ['deploy']) {
+                sshagent(credentials: ['deploy-server-ssh']) {
                     sh '''
                 ssh -o BatchMode=yes \
                     -o StrictHostKeyChecking=yes \
